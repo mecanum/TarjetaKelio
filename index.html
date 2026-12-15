@@ -81,6 +81,11 @@ button {
     <div id="kelioId" class="value">-</div>
 </div>
 
+<div class="box">
+    <div class="label">EPIs ID</div>
+    <div id="epiId" class="value">-</div>
+</div>
+    
 <script>
 
 let wakeLock = null;
@@ -110,6 +115,15 @@ function uidToKelio(hexUid) {
     return BigInt("0x" + reversedHex).toString();
 }
 
+function uidToEPI(hexUid) {
+
+    const bytes = hexUid.match(/.{1,2}/g);
+
+    const directHex = bytes.join("");
+
+    return BigInt("0x" + directHex).toString();
+}
+    
 async function startScan() {
 
     const status = document.getElementById("status");
@@ -151,6 +165,9 @@ async function startScan() {
 
             document.getElementById("kelioId").innerText =
                 uidToKelio(uid);
+
+            document.getElementById("kelioId").innerText =
+                uidToEPI(uid);
 
             status.innerHTML = "✅ Tarjeta detectada";
 
